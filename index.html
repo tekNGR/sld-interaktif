@@ -6,19 +6,28 @@
   <title>Single Line Diagram Interaktif</title>
   <style>
     body { margin: 0; font-family: Arial, sans-serif; background: #fff; color: #222; }
-    h1 { font-size: 20px; padding: 12px 16px; margin: 0; }
-    #diagram { margin: 0 16px; border: 1px solid #ddd; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; }
+    h1 { font-size: 18px; margin: 0; }
+    button { padding: 8px 14px; font-size: 14px; }
+    #area { height: calc(100vh - 70px); height: calc(100dvh - 70px);
+            margin: 0 8px; border: 1px solid #ddd; overflow: hidden; touch-action: none; }
     #info { display: none; position: fixed; right: 16px; bottom: 16px; z-index: 1000;
             background: #fff; border: 1px solid #999; border-radius: 8px;
             padding: 12px 16px; max-width: 280px; box-shadow: 0 4px 12px #0003; }
   </style>
 </head>
 <body>
-  <h1>Single Line Diagram</h1>
-  <div id="diagram">Memuat diagram...</div>
+  <header>
+    <h1>Single Line Diagram</h1>
+    <button id="reset">Reset</button>
+  </header>
+  <div id="area">
+    <div id="diagram">Memuat diagram...</div>
+  </div>
   <div id="info"></div>
 
   <script src="https://viewer.diagrams.net/js/viewer-static.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@panzoom/panzoom@4.6.0/dist/panzoom.min.js"></script>
   <script>
     const FILE = 'sld.drawio';
     let isiAwal = '';
@@ -31,7 +40,6 @@
 
     function tampilkanInfo(cell) {
       const panel = document.getElementById('info');
-      // cari elemen (atau induk grupnya) yang punya data
       while (cell && !(cell.value && cell.value.attributes)) cell = cell.parent;
       panel.replaceChildren();
       if (!cell) { panel.style.display = 'none'; return; }
@@ -45,6 +53,17 @@
       panel.style.display = panel.children.length ? 'block' : 'none';
     }
 
+    function aktifkanZoom() {
+      const area = document.getElementById('area');
+      const panzoom = Panzoom(document.getElementById('diagram'), {
+        canvas: true,   // bisa digeser/dicubit di seluruh area
+        minScale: 0.5,
+        maxScale: 10
+      });
+      area.addEventListener('wheel', panzoom.zoomWithWheel); // scroll mouse di PC
+      document.getElementById('reset').onclick = () => panzoom.reset();
+    }
+
     async function mulai() {
       const wadah = document.getElementById('diagram');
       try {
@@ -52,7 +71,7 @@
         wadah.textContent = '';
         wadah.setAttribute('data-mxgraph', JSON.stringify({
           xml: isiAwal,
-          toolbar: 'pages zoom layers',
+          toolbar: 'pages layers',
           nav: true,
           resize: true
         }));
@@ -60,20 +79,15 @@
           viewer.graph.addListener(mxEvent.CLICK, (sender, evt) => {
             tampilkanInfo(evt.getProperty('cell'));
           });
+          aktifkanZoom();
         });
       } catch (e) {
         wadah.textContent = e.message;
       }
     }
 
-    // cek perubahan tiap 60 detik, muat ulang jika diagram berubah
     setInterval(async () => {
       try {
         if (await ambilFile() !== isiAwal) location.reload();
       } catch (e) { /* abaikan gangguan jaringan */ }
-    }, 60000);
-
-    mulai();
-  </script>
-</body>
-</html>
+    },
