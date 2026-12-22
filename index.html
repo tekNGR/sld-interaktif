@@ -25,7 +25,14 @@
     <div id="diagram">Memuat diagram...</div>
   </div>
   <div id="info"></div>
-
+<script>
+  window.addEventListener('error', e => {
+    const pesan = e.message
+      ? e.message + ' (baris ' + e.lineno + ')'
+      : 'Gagal memuat ' + e.target.src;
+    document.getElementById('diagram').textContent = 'ERROR: ' + pesan;
+  }, true);
+</script>
   <script src="https://viewer.diagrams.net/js/viewer-static.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@panzoom/panzoom@4.6.0/dist/panzoom.min.js"></script>
   <script>
@@ -91,3 +98,7 @@
         if (await ambilFile() !== isiAwal) location.reload();
       } catch (e) { /* abaikan gangguan jaringan */ }
     },
+    mulai();
+  </script>
+</body>
+</html>
