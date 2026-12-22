@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Single Line Diagram Interaktif</title>
   <style>
-    body { margin: 0; font-family: Arial, sans-serif; background: #fff; color: #222; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; }
-    h1 { font-size: 18px; margin: 0; }
-    button { padding: 8px 14px; font-size: 14px; }
-    #area { height: calc(100vh - 70px); height: calc(100dvh - 70px);
-            margin: 0 8px; border: 1px solid #ddd; overflow: hidden; touch-action: none; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #fff; color: #222;
+           height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+    header { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; }
+    h1 { font-size: 18px; margin: 0; width: 100%; }
+    input { flex: 1; min-width: 120px; padding: 8px; font-size: 16px; }
+    button { padding: 8px 12px; font-size: 14px; }
+    #area { flex: 1; margin: 0 8px 8px; border: 1px solid #ddd; overflow: hidden; touch-action: none; }
+    .judul { font-size: 16px; margin: 0; padding: 12px 8px 6px; border-top: 2px solid #999; }
     #info { display: none; position: fixed; right: 16px; bottom: 16px; z-index: 1000;
             background: #fff; border: 1px solid #999; border-radius: 8px;
             padding: 12px 16px; max-width: 280px; box-shadow: 0 4px 12px #0003; }
@@ -19,7 +21,11 @@
 <body>
   <header>
     <h1>Single Line Diagram</h1>
+    <input id="kata" type="search" placeholder="Cari teks / angka">
+    <button id="cari">Cari</button>
+    <button id="lanjut">Berikutnya</button>
     <button id="reset">Reset</button>
+    <span id="status"></span>
   </header>
   <div id="area">
     <div id="diagram">Memuat diagram...</div>
@@ -27,11 +33,8 @@
   <div id="info"></div>
 
   <script>
-    // tampilkan error di layar jika ada
     window.addEventListener('error', e => {
-      const pesan = e.message
-        ? e.message + ' (baris ' + e.lineno + ')'
-        : 'Gagal memuat ' + e.target.src;
+      const pesan = e.message ? e.message + ' (baris ' + e.lineno + ')' : 'Gagal memuat ' + e.target.src;
       document.getElementById('diagram').textContent = 'ERROR: ' + pesan;
     }, true);
   </script>
@@ -39,7 +42,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@panzoom/panzoom@4.6.0/dist/panzoom.min.js"></script>
   <script>
     const FILE = 'sld.drawio';
-    let isiAwal = '';
+    const $ = id => document.getElementById(id);
+    const daftarGraph = [];
+    let isiAwal = '', panzoom, hasil = [], posisi = 0, sorot = null, kataTerakhir = '';
 
     async function ambilFile() {
       const res = await fetch(FILE, { cache: 'no-store' });
@@ -48,54 +53,130 @@
     }
 
     function tampilkanInfo(cell) {
-      const panel = document.getElementById('info');
+      const panel = $('info');
       while (cell && !(cell.value && cell.value.attributes)) cell = cell.parent;
       panel.replaceChildren();
-      if (!cell) { panel.style.display = 'none'; return; }
-
-      for (const attr of cell.value.attributes) {
-        if (['id', 'label', 'placeholders'].includes(attr.name)) continue;
-        const baris = document.createElement('div');
-        baris.textContent = attr.name + ': ' + attr.value;
-        panel.appendChild(baris);
+      if (cell) {
+        for (const attr of cell.value.attributes) {
+          if (['id', 'label', 'placeholders'].includes(attr.name)) continue;
+          const baris = document.createElement('div');
+          baris.textContent = attr.name + ': ' + attr.value;
+          panel.appendChild(baris);
+        }
       }
       panel.style.display = panel.children.length ? 'block' : 'none';
     }
 
-    function aktifkanZoom() {
-      const area = document.getElementById('area');
-      const panzoom = Panzoom(document.getElementById('diagram'), {
-        canvas: true,   // bisa digeser/dicubit di seluruh area
-        minScale: 0.5,
-        maxScale: 10
-      });
-      area.addEventListener('wheel', panzoom.zoomWithWheel); // scroll mouse di PC
-      document.getElementById('reset').onclick = () => panzoom.reset();
+    // gabungan label dan data komponen, tanpa tag HTML
+    function teksCell(graph, cell) {
+      let teks = graph.convertValueToString(cell) || '';
+      if (cell.value && cell.value.attributes) {
+        for (const attr of cell.value.attributes) {
+          if (attr.name !== 'id') teks += ' ' + attr.value;
+        }
+      }
+      teks = teks.replace(/<(br|\/div|\/p)[^>]*>/gi, ' ');
+      return new DOMParser().parseFromString(teks, 'text/html').body.textContent.toLowerCase();
     }
 
-    async function mulai() {
-      const wadah = document.getElementById('diagram');
-      try {
-        isiAwal = await ambilFile();
-        wadah.textContent = '';
-        wadah.setAttribute('data-mxgraph', JSON.stringify({
-          xml: isiAwal,
-          toolbar: 'pages layers',
-          nav: true,
-          resize: true
+    function cari() {
+      const kata = $('kata').value.trim().toLowerCase();
+      kataTerakhir = kata;
+      hasil = [];
+      posisi = 0;
+      if (sorot) sorot.hide();
+      if (!kata) { $('status').textContent = ''; return; }
+
+      daftarGraph.forEach(graph => {
+        for (const cell of Object.values(graph.model.cells)) {
+          if (graph.view.getState(cell) && teksCell(graph, cell).includes(kata)) {
+            hasil.push({ graph, cell });
+          }
+        }
+      });
+      tampilkanHasil();
+    }
+
+    function tampilkanHasil() {
+      if (!hasil.length) { $('status').textContent = 'Tidak ditemukan'; return; }
+      $('status').textContent = (posisi + 1) + ' / ' + hasil.length;
+
+      const { graph, cell } = hasil[posisi];
+      const state = graph.view.getState(cell);
+      if (sorot) sorot.hide();
+      sorot = new mxCellHighlight(graph, '#ff6600', 4);
+      sorot.highlight(state);
+      tampilkanInfo(cell);
+
+      // perbesar lalu geser ke komponen yang ditemukan
+      panzoom.zoom(2, { animate: false });
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const bentuk = state.shape || state.text;
+        if (!bentuk) return;
+        const a = $('area').getBoundingClientRect();
+        const b = bentuk.node.getBoundingClientRect();
+        const s = panzoom.getScale();
+        const p = panzoom.getPan();
+        panzoom.pan(
+          p.x + (a.left + a.width / 2 - b.left - b.width / 2) / s,
+          p.y + (a.top + a.height / 2 - b.top - b.height / 2) / s,
+          { animate: false }
+        );
+      }));
+    }
+
+    function buatHalaman(xml) {
+      const wadah = $('diagram');
+      const pages = new DOMParser().parseFromString(xml, 'text/xml').querySelectorAll('diagram');
+      wadah.textContent = '';
+
+      pages.forEach((page, i) => {
+        const judul = document.createElement('h2');
+        judul.className = 'judul';
+        judul.textContent = page.getAttribute('name') || 'Page ' + (i + 1);
+        const kotak = document.createElement('div');
+        kotak.setAttribute('data-mxgraph', JSON.stringify({
+          xml: '<mxfile>' + new XMLSerializer().serializeToString(page) + '</mxfile>',
+          'auto-fit': true,
+          resize: true,
+          nav: false,
+          lightbox: false
         }));
-        GraphViewer.createViewerForElement(wadah, viewer => {
+        wadah.append(judul, kotak);
+        GraphViewer.createViewerForElement(kotak, viewer => {
+          daftarGraph[i] = viewer.graph;
           viewer.graph.addListener(mxEvent.CLICK, (sender, evt) => {
             tampilkanInfo(evt.getProperty('cell'));
           });
-          aktifkanZoom();
         });
+      });
+    }
+
+    function aktifkanZoom() {
+      panzoom = Panzoom($('diagram'), { canvas: true, minScale: 0.1, maxScale: 10 });
+      $('area').addEventListener('wheel', panzoom.zoomWithWheel);
+      $('reset').onclick = () => panzoom.reset();
+    }
+
+    $('cari').onclick = cari;
+    $('lanjut').onclick = () => {
+      if ($('kata').value.trim().toLowerCase() !== kataTerakhir) return cari();
+      if (!hasil.length) return;
+      posisi = (posisi + 1) % hasil.length;
+      tampilkanHasil();
+    };
+    $('kata').addEventListener('keydown', e => { if (e.key === 'Enter') cari(); });
+
+    async function mulai() {
+      try {
+        isiAwal = await ambilFile();
+        buatHalaman(isiAwal);
+        aktifkanZoom();
       } catch (e) {
-        wadah.textContent = 'ERROR: ' + e.message;
+        $('diagram').textContent = 'ERROR: ' + e.message;
       }
     }
 
-    // cek perubahan tiap 60 detik, muat ulang jika diagram berubah
     setInterval(async () => {
       try {
         if (await ambilFile() !== isiAwal) location.reload();
