@@ -100,29 +100,41 @@
     function tampilkanHasil() {
       if (!hasil.length) { $('status').textContent = 'Tidak ditemukan'; return; }
       $('status').textContent = (posisi + 1) + ' / ' + hasil.length;
+      $('kata').blur(); // tutup keyboard HP
 
       const { graph, cell } = hasil[posisi];
       const state = graph.view.getState(cell);
       if (sorot) sorot.hide();
-      sorot = new mxCellHighlight(graph, '#ff6600', 4);
+      sorot = new mxCellHighlight(graph, '#ff6600', 3);
       sorot.highlight(state);
       tampilkanInfo(cell);
 
-      // perbesar lalu geser ke komponen yang ditemukan
-      panzoom.zoom(2, { animate: false });
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        const bentuk = state.shape || state.text;
-        if (!bentuk) return;
-        const a = $('area').getBoundingClientRect();
-        const b = bentuk.node.getBoundingClientRect();
-        const s = panzoom.getScale();
-        const p = panzoom.getPan();
-        panzoom.pan(
-          p.x + (a.left + a.width / 2 - b.left - b.width / 2) / s,
-          p.y + (a.top + a.height / 2 - b.top - b.height / 2) / s,
-          { animate: false }
-        );
-      }));
+      // tunggu keyboard tertutup, lalu zoom ke teksnya
+      setTimeout(() => {
+        const t = state.text && state.text.boundingBox;
+        const kotak = t && t.width > 0 ? t : state; // jika tanpa label, pakai simbolnya
+        const area = $('area').getBoundingClientRect();
+        const skala = Math.max(1, Math.min(30,
+          area.width * 0.5 / Math.max(kotak.width, 1),
+          area.height * 0.2 / Math.max(kotak.height, 1)
+        ));
+
+        panzoom.setOptions({ maxScale: 30 });
+        panzoom.zoom(skala, { animate: false });
+
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const svg = graph.view.getDrawPane().ownerSVGElement.getBoundingClientRect();
+          const s = panzoom.getScale();
+          const p = panzoom.getPan();
+          const x = svg.left + (kotak.x + kotak.width / 2) * s;
+          const y = svg.top + (kotak.y + kotak.height / 2) * s;
+          panzoom.pan(
+            p.x + (area.left + area.width / 2 - x) / s,
+            p.y + (area.top + area.height / 2 - y) / s,
+            { animate: false }
+          );
+        }));
+      }, 350);
     }
 
     function buatHalaman(xml) {
@@ -136,54 +148,4 @@
         judul.textContent = page.getAttribute('name') || 'Page ' + (i + 1);
         const kotak = document.createElement('div');
         kotak.setAttribute('data-mxgraph', JSON.stringify({
-          xml: '<mxfile>' + new XMLSerializer().serializeToString(page) + '</mxfile>',
-          'auto-fit': true,
-          resize: true,
-          nav: false,
-          lightbox: false
-        }));
-        wadah.append(judul, kotak);
-        GraphViewer.createViewerForElement(kotak, viewer => {
-          daftarGraph[i] = viewer.graph;
-          viewer.graph.addListener(mxEvent.CLICK, (sender, evt) => {
-            tampilkanInfo(evt.getProperty('cell'));
-          });
-        });
-      });
-    }
-
-    function aktifkanZoom() {
-      panzoom = Panzoom($('diagram'), { canvas: true, minScale: 0.1, maxScale: 10 });
-      $('area').addEventListener('wheel', panzoom.zoomWithWheel);
-      $('reset').onclick = () => panzoom.reset();
-    }
-
-    $('cari').onclick = cari;
-    $('lanjut').onclick = () => {
-      if ($('kata').value.trim().toLowerCase() !== kataTerakhir) return cari();
-      if (!hasil.length) return;
-      posisi = (posisi + 1) % hasil.length;
-      tampilkanHasil();
-    };
-    $('kata').addEventListener('keydown', e => { if (e.key === 'Enter') cari(); });
-
-    async function mulai() {
-      try {
-        isiAwal = await ambilFile();
-        buatHalaman(isiAwal);
-        aktifkanZoom();
-      } catch (e) {
-        $('diagram').textContent = 'ERROR: ' + e.message;
-      }
-    }
-
-    setInterval(async () => {
-      try {
-        if (await ambilFile() !== isiAwal) location.reload();
-      } catch (e) { /* abaikan gangguan jaringan */ }
-    }, 60000);
-
-    mulai();
-  </script>
-</body>
-</html>
+          xml: '<mxfile>' + new XMLSerializer().serializeToString(page) +
