@@ -148,4 +148,55 @@
         judul.textContent = page.getAttribute('name') || 'Page ' + (i + 1);
         const kotak = document.createElement('div');
         kotak.setAttribute('data-mxgraph', JSON.stringify({
-          xml: '<mxfile>' + new XMLSerializer().serializeToString(page) +
+          xml: '<mxfile>' + new XMLSerializer().serializeToString(page) + '</mxfile>',
+          'auto-fit': true,
+          resize: true,
+          nav: false,
+          lightbox: false
+        }));
+        wadah.append(judul, kotak);
+        GraphViewer.createViewerForElement(kotak, viewer => {
+          daftarGraph[i] = viewer.graph;
+          viewer.graph.addListener(mxEvent.CLICK, (sender, evt) => {
+            tampilkanInfo(evt.getProperty('cell'));
+          });
+        });
+      });
+    }
+
+    function aktifkanZoom() {
+      panzoom = Panzoom($('diagram'), { canvas: true, minScale: 0.1, maxScale: 30 });
+      $('area').addEventListener('wheel', panzoom.zoomWithWheel);
+      $('reset').onclick = () => panzoom.reset();
+    }
+
+    $('cari').onclick = cari;
+    $('lanjut').onclick = () => {
+      if ($('kata').value.trim().toLowerCase() !== kataTerakhir) return cari();
+      if (!hasil.length) return;
+      posisi = (posisi + 1) % hasil.length;
+      tampilkanHasil();
+    };
+    $('kata').addEventListener('keydown', e => { if (e.key === 'Enter') cari(); });
+
+    async function mulai() {
+      try {
+        isiAwal = await ambilFile();
+        buatHalaman(isiAwal);
+        aktifkanZoom();
+      } catch (e) {
+        $('diagram').textContent = 'ERROR: ' + e.message;
+      }
+    }
+
+    // cek perubahan tiap 60 detik, muat ulang jika diagram berubah
+    setInterval(async () => {
+      try {
+        if (await ambilFile() !== isiAwal) location.reload();
+      } catch (e) { /* abaikan gangguan jaringan */ }
+    }, 60000);
+
+    mulai();
+  </script>
+</body>
+</html>
