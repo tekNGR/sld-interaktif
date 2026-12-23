@@ -7211,7 +7211,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="aMfS4mCWpk5VxUn_Tcp1" name="MEDEWI">
-    <mxGraphModel dx="844" dy="348" grid="1" gridSize="10" guides="1" tooltips="0" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1220" dy="502" grid="1" gridSize="10" guides="1" tooltips="0" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
       <root>
         <UserObject label="" dataSources="[{&quot;id&quot;:&quot;sheet&quot;,&quot;type&quot;:&quot;csv&quot;,&quot;url&quot;:&quot;https://docs.google.com/spreadsheets/d/1z0xjLLmvojlqIn3VFZ_JB9XhwPrpisVPjRceLQqgRto/edit?gid=1753476862#gid=1753476862&quot;,&quot;key&quot;:&quot;NO_GARDU&quot;,&quot;columns&quot;:[&quot;KVA&quot;,&quot;JURUSAN&quot;],&quot;missing&quot;:&quot;keep&quot;}]" id="0">
           <mxCell />
@@ -7486,9 +7486,9 @@
         <mxCell id="GVyBm-kLLV_5mzZJ-fDn-46" parent="GVyBm-kLLV_5mzZJ-fDn-43" style="vsdxID=50;rotation=90;fillColor=#ff0000;gradientColor=none;shape=stencil(UzV2Ls5ILEhVNTIoLinKz04tz0wpyVA1dlE1MsrMy0gtyiwBslSNXVWNndPyi1LTi/JL81Ig/IJEkEoQKze/DGRCBUSfAUiHkUElhGdoAOG7QZTmZOYhKYVJEqXYFFUtHpV4DQUyEC5Py8zJgXgcWR7dp0AhSCgZuwIA);spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=#ffffff;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
           <mxGeometry height="17" width="17" x="5" y="4" as="geometry" />
         </mxCell>
-        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size:11.29px;font-family:Calibri;color:#000000;direction:ltr;letter-spacing:0px;line-height:120%;opacity:1&quot;&gt;&lt;b&gt;PT.0031.2.50&lt;br/&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-47">
+        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size: 11.29px; font-family: Calibri; color: rgb(0, 0, 0); direction: ltr; letter-spacing: 0px; line-height: 120%; opacity: 1;&quot;&gt;&lt;b&gt;%NO_GARDU%.%JURUSAN%.%KVA%&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" placeholders="1" NO_GARDU="PT0031" KVA="50" JURUSAN="2" dataKey="PT0031" dataSource="sheet" dataColumns="KVA JURUSAN" id="GVyBm-kLLV_5mzZJ-fDn-47">
           <mxCell parent="1" style="verticalAlign=middle;align=center;overflow=block;blockOverflow=both;vsdxID=51;fillColor=none;gradientColor=none;shape=stencil(nZBLDoAgDERP0z3SIyjew0SURgSD+Lu9kMZoXLhwN9O+tukAlrNpJg1SzDH4QW/URgNYgZTkjA4UkwJUgGXng+6DX1zLfmoymdXo17xh5zmRJ6Q42BWCfc2oJfdAr+Yv+AP9Cb7OJ3H/2JG1HNGz/84klThPVCc=);strokeColor=none;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=none;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
-            <mxGeometry height="27" width="85" x="1470" y="549" as="geometry" />
+            <mxGeometry height="27" width="85" x="1470" y="546" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-48">
@@ -7849,9 +7849,9 @@
         <mxCell id="GVyBm-kLLV_5mzZJ-fDn-121" parent="GVyBm-kLLV_5mzZJ-fDn-119" style="vsdxID=126;fillColor=#ff0000;gradientColor=none;shape=stencil(UzV2Ls5ILEhVNTIoLinKz04tz0wpyVA1dlE1MsrMy0gtyiwBslSNXVWNndPyi1LTi/JL81Ig/IJEkEoQKze/DGRCBUSfAUiHkUElhGdoAOG7QZTmZOYhKYVJEqXYFFUtHpV4DQUyEC5Py8zJgXgcWR7dp0AhSCgZuwIA);spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=#ffffff;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
           <mxGeometry height="14" width="12" as="geometry" />
         </mxCell>
-        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size:11.29px;font-family:Calibri;color:#000000;direction:ltr;letter-spacing:0px;line-height:120%;opacity:1&quot;&gt;&lt;b&gt;PT.0021.2.100&lt;br/&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-122">
+        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size: 11.29px; font-family: Calibri; color: rgb(0, 0, 0); direction: ltr; letter-spacing: 0px; line-height: 120%; opacity: 1;&quot;&gt;&lt;b&gt;%NO_GARDU%.%JURUSAN%.%KVA%&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" placeholders="1" NO_GARDU="PT0021" KVA="100" JURUSAN="2" dataKey="PT0021" dataSource="sheet" dataColumns="KVA JURUSAN" id="GVyBm-kLLV_5mzZJ-fDn-122">
           <mxCell parent="1" style="verticalAlign=middle;align=center;overflow=block;blockOverflow=both;vsdxID=127;fillColor=none;gradientColor=none;shape=stencil(nZBLDoAgDERP0z3SIyjew0SURgSD+Lu9kMZoXLhwN9O+tukAlrNpJg1SzDH4QW/URgNYgZTkjA4UkwJUgGXng+6DX1zLfmoymdXo17xh5zmRJ6Q42BWCfc2oJfdAr+Yv+AP9Cb7OJ3H/2JG1HNGz/84klThPVCc=);strokeColor=none;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=none;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
-            <mxGeometry height="27" width="85" x="1195" y="650" as="geometry" />
+            <mxGeometry height="27" width="85" x="1197" y="650" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-123">
@@ -7897,7 +7897,7 @@
             </mxGeometry>
           </mxCell>
         </UserObject>
-        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size:11.29px;font-family:Calibri;color:#000000;direction:ltr;letter-spacing:0px;line-height:120%;opacity:1&quot;&gt;&lt;b&gt;PT.0028.2.100&lt;br/&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-130">
+        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size: 11.29px; font-family: Calibri; color: rgb(0, 0, 0); direction: ltr; letter-spacing: 0px; line-height: 120%; opacity: 1;&quot;&gt;&lt;b&gt;%NO_GARDU%.%JURUSAN%.%KVA%&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" placeholders="1" NO_GARDU="PT0028" KVA="100" JURUSAN="2" dataKey="PT0028" dataSource="sheet" dataColumns="KVA JURUSAN" id="GVyBm-kLLV_5mzZJ-fDn-130">
           <mxCell parent="1" style="verticalAlign=middle;align=center;overflow=block;blockOverflow=both;vsdxID=135;fillColor=none;gradientColor=none;shape=stencil(nZBLDoAgDERP0z3SIyjew0SURgSD+Lu9kMZoXLhwN9O+tukAlrNpJg1SzDH4QW/URgNYgZTkjA4UkwJUgGXng+6DX1zLfmoymdXo17xh5zmRJ6Q42BWCfc2oJfdAr+Yv+AP9Cb7OJ3H/2JG1HNGz/84klThPVCc=);strokeColor=none;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=none;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
             <mxGeometry height="27" width="85" x="1168" y="448" as="geometry" />
           </mxCell>
@@ -7973,7 +7973,7 @@
         <mxCell id="GVyBm-kLLV_5mzZJ-fDn-145" parent="GVyBm-kLLV_5mzZJ-fDn-142" style="vsdxID=150;fillColor=#ff0000;gradientColor=none;shape=stencil(UzV2Ls5ILEhVNTIoLinKz04tz0wpyVA1dlE1MsrMy0gtyiwBslSNXVWNndPyi1LTi/JL81Ig/IJEkEoQKze/DGRCBUSfAUiHkUElhGdoAOG7QZTmZOYhKYVJEqXYFFUtHpV4DQUyEC5Py8zJgXgcWR7dp0AhSCgZuwIA);spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=#ffffff;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
           <mxGeometry height="17" width="17" as="geometry" />
         </mxCell>
-        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size:11.29px;font-family:Calibri;color:#000000;direction:ltr;letter-spacing:0px;line-height:120%;opacity:1&quot;&gt;&lt;b&gt;PT.0029.2.100&lt;br/&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-146">
+        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size: 11.29px; font-family: Calibri; color: rgb(0, 0, 0); direction: ltr; letter-spacing: 0px; line-height: 120%; opacity: 1;&quot;&gt;&lt;b&gt;%NO_GARDU%.%JURUSAN%.%KVA%&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" placeholders="1" NO_GARDU="PT0029" KVA="100" JURUSAN="2" dataKey="PT0029" dataSource="sheet" dataColumns="KVA JURUSAN" id="GVyBm-kLLV_5mzZJ-fDn-146">
           <mxCell parent="1" style="verticalAlign=middle;align=center;overflow=block;blockOverflow=both;vsdxID=151;fillColor=none;gradientColor=none;shape=stencil(nZBLDoAgDERP0z3SIyjew0SURgSD+Lu9kMZoXLhwN9O+tukAlrNpJg1SzDH4QW/URgNYgZTkjA4UkwJUgGXng+6DX1zLfmoymdXo17xh5zmRJ6Q42BWCfc2oJfdAr+Yv+AP9Cb7OJ3H/2JG1HNGz/84klThPVCc=);strokeColor=none;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=none;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
             <mxGeometry height="27" width="85" x="1118" y="473" as="geometry" />
           </mxCell>
@@ -8058,7 +8058,7 @@
             </mxGeometry>
           </mxCell>
         </UserObject>
-        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size:11.29px;font-family:Calibri;color:#000000;direction:ltr;letter-spacing:0px;line-height:120%;opacity:1&quot;&gt;&lt;b&gt;PT.0032.2.100&lt;br/&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-168">
+        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size: 11.29px; font-family: Calibri; color: rgb(0, 0, 0); direction: ltr; letter-spacing: 0px; line-height: 120%; opacity: 1;&quot;&gt;&lt;b&gt;%NO_GARDU%.%JURUSAN%.%KVA%&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" placeholders="1" NO_GARDU="PT0032" KVA="100" JURUSAN="2" dataKey="PT0032" dataSource="sheet" dataColumns="KVA JURUSAN" id="GVyBm-kLLV_5mzZJ-fDn-168">
           <mxCell parent="1" style="verticalAlign=middle;align=center;overflow=block;blockOverflow=both;vsdxID=173;fillColor=none;gradientColor=none;shape=stencil(nZBLDoAgDERP0z3SIyjew0SURgSD+Lu9kMZoXLhwN9O+tukAlrNpJg1SzDH4QW/URgNYgZTkjA4UkwJUgGXng+6DX1zLfmoymdXo17xh5zmRJ6Q42BWCfc2oJfdAr+Yv+AP9Cb7OJ3H/2JG1HNGz/84klThPVCc=);strokeColor=none;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=none;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
             <mxGeometry height="27" width="85" x="978" y="448" as="geometry" />
           </mxCell>
@@ -8134,7 +8134,7 @@
         <mxCell id="GVyBm-kLLV_5mzZJ-fDn-183" parent="GVyBm-kLLV_5mzZJ-fDn-180" style="vsdxID=188;fillColor=#ff0000;gradientColor=none;shape=stencil(UzV2Ls5ILEhVNTIoLinKz04tz0wpyVA1dlE1MsrMy0gtyiwBslSNXVWNndPyi1LTi/JL81Ig/IJEkEoQKze/DGRCBUSfAUiHkUElhGdoAOG7QZTmZOYhKYVJEqXYFFUtHpV4DQUyEC5Py8zJgXgcWR7dp0AhSCgZuwIA);spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=#ffffff;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
           <mxGeometry height="17" width="17" as="geometry" />
         </mxCell>
-        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size:11.29px;font-family:Calibri;color:#000000;direction:ltr;letter-spacing:0px;line-height:120%;opacity:1&quot;&gt;&lt;b&gt;PT.0033.2.50&lt;br/&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-184">
+        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size: 11.29px; font-family: Calibri; color: rgb(0, 0, 0); direction: ltr; letter-spacing: 0px; line-height: 120%; opacity: 1;&quot;&gt;&lt;b&gt;%NO_GARDU%.%JURUSAN%.%KVA%&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" placeholders="1" NO_GARDU="PT0033" KVA="100" JURUSAN="2" dataKey="PT0032" dataSource="sheet" dataColumns="KVA JURUSAN" id="GVyBm-kLLV_5mzZJ-fDn-184">
           <mxCell parent="1" style="verticalAlign=middle;align=center;overflow=block;blockOverflow=both;vsdxID=189;fillColor=none;gradientColor=none;shape=stencil(nZBLDoAgDERP0z3SIyjew0SURgSD+Lu9kMZoXLhwN9O+tukAlrNpJg1SzDH4QW/URgNYgZTkjA4UkwJUgGXng+6DX1zLfmoymdXo17xh5zmRJ6Q42BWCfc2oJfdAr+Yv+AP9Cb7OJ3H/2JG1HNGz/84klThPVCc=);strokeColor=none;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=none;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
             <mxGeometry height="27" width="85" x="919" y="473" as="geometry" />
           </mxCell>
@@ -8377,7 +8377,7 @@
         <mxCell id="GVyBm-kLLV_5mzZJ-fDn-230" parent="GVyBm-kLLV_5mzZJ-fDn-227" style="vsdxID=235;rotation=90;fillColor=#ff0000;gradientColor=none;shape=stencil(UzV2Ls5ILEhVNTIoLinKz04tz0wpyVA1dlE1MsrMy0gtyiwBslSNXVWNndPyi1LTi/JL81Ig/IJEkEoQKze/DGRCBUSfAUiHkUElhGdoAOG7QZTmZOYhKYVJEqXYFFUtHpV4DQUyEC5Py8zJgXgcWR7dp0AhSCgZuwIA);spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=#ffffff;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
           <mxGeometry height="17" width="17" x="5" y="4" as="geometry" />
         </mxCell>
-        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size:11.29px;font-family:Calibri;color:#000000;direction:ltr;letter-spacing:0px;line-height:120%;opacity:1&quot;&gt;&lt;b&gt;PT.0023.1.250&lt;br/&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-231">
+        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size: 11.29px; font-family: Calibri; color: rgb(0, 0, 0); direction: ltr; letter-spacing: 0px; line-height: 120%; opacity: 1;&quot;&gt;&lt;b&gt;%NO_GARDU%.%JURUSAN%.%KVA%&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size: 11.29px; font-family: Calibri; color: rgb(0, 0, 0); direction: ltr; letter-spacing: 0px; line-height: 120%; opacity: 1;&quot;&gt;&lt;i style=&quot;font-family: Themed; font-size: 8.47px;&quot;&gt;PT OKA SURYADI -197&lt;/i&gt;&lt;b&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" placeholders="1" NO_GARDU="PT0023" JURUSAN="1" KVA="250" dataKey="PT0023" dataSource="sheet" dataColumns="KVA JURUSAN" id="GVyBm-kLLV_5mzZJ-fDn-231">
           <mxCell parent="1" style="verticalAlign=middle;align=center;overflow=block;blockOverflow=both;vsdxID=236;fillColor=none;gradientColor=none;shape=stencil(nZBLDoAgDERP0z3SIyjew0SURgSD+Lu9kMZoXLhwN9O+tukAlrNpJg1SzDH4QW/URgNYgZTkjA4UkwJUgGXng+6DX1zLfmoymdXo17xh5zmRJ6Q42BWCfc2oJfdAr+Yv+AP9Cb7OJ3H/2JG1HNGz/84klThPVCc=);strokeColor=none;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=none;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
             <mxGeometry height="27" width="85" x="1012" y="790" as="geometry" />
           </mxCell>
@@ -8868,7 +8868,7 @@
         <mxCell id="GVyBm-kLLV_5mzZJ-fDn-336" parent="GVyBm-kLLV_5mzZJ-fDn-334" style="vsdxID=338;fillColor=#ff0000;gradientColor=none;shape=stencil(UzV2Ls5ILEhVNTIoLinKz04tz0wpyVA1dlE1MsrMy0gtyiwBslSNXVWNndPyi1LTi/JL81Ig/IJEkEoQKze/DGRCBUSfAUiHkUElhGdoAOG7QZTmZOYhKYVJEqXYFFUtHpV4DQUyEC5Py8zJgXgcWR7dp0AhSCgZuwIA);spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=#ffffff;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
           <mxGeometry height="14" width="12" as="geometry" />
         </mxCell>
-        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size:11.29px;font-family:Calibri;color:#000000;direction:ltr;letter-spacing:0px;line-height:120%;opacity:1&quot;&gt;&lt;b&gt;PT.0027.2.100&lt;br/&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-337">
+        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size: 11.29px; font-family: Calibri; color: rgb(0, 0, 0); direction: ltr; letter-spacing: 0px; line-height: 120%; opacity: 1;&quot;&gt;&lt;b&gt;%NO_GARDU%.%JURUSAN%.%KVA%&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" placeholders="1" NO_GARDU="PT0027" KVA="100" JURUSAN="2" dataKey="PT0027" dataSource="sheet" dataColumns="KVA JURUSAN" id="GVyBm-kLLV_5mzZJ-fDn-337">
           <mxCell parent="1" style="verticalAlign=middle;align=center;overflow=block;blockOverflow=both;vsdxID=339;fillColor=none;gradientColor=none;shape=stencil(nZBLDoAgDERP0z3SIyjew0SURgSD+Lu9kMZoXLhwN9O+tukAlrNpJg1SzDH4QW/URgNYgZTkjA4UkwJUgGXng+6DX1zLfmoymdXo17xh5zmRJ6Q42BWCfc2oJfdAr+Yv+AP9Cb7OJ3H/2JG1HNGz/84klThPVCc=);strokeColor=none;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=none;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
             <mxGeometry height="27" width="85" x="474" y="770" as="geometry" />
           </mxCell>
@@ -8931,7 +8931,7 @@
             </mxGeometry>
           </mxCell>
         </UserObject>
-        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size:11.29px;font-family:Calibri;color:#000000;direction:ltr;letter-spacing:0px;line-height:120%;opacity:1&quot;&gt;&lt;b&gt;PT.0026.2.100&lt;br/&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-348">
+        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;font style=&quot;font-size: 11.29px; font-family: Calibri; color: rgb(0, 0, 0); direction: ltr; letter-spacing: 0px; line-height: 120%; opacity: 1;&quot;&gt;&lt;b&gt;%NO_GARDU%.%JURUSAN%.%KVA%&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" placeholders="1" NO_GARDU="PT0026" KVA="100" JURUSAN="2" dataKey="PT0026" dataSource="sheet" dataColumns="KVA JURUSAN" id="GVyBm-kLLV_5mzZJ-fDn-348">
           <mxCell parent="1" style="verticalAlign=middle;align=center;overflow=block;blockOverflow=both;vsdxID=350;fillColor=none;gradientColor=none;shape=stencil(nZBLDoAgDERP0z3SIyjew0SURgSD+Lu9kMZoXLhwN9O+tukAlrNpJg1SzDH4QW/URgNYgZTkjA4UkwJUgGXng+6DX1zLfmoymdXo17xh5zmRJ6Q42BWCfc2oJfdAr+Yv+AP9Cb7OJ3H/2JG1HNGz/84klThPVCc=);strokeColor=none;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=none;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
             <mxGeometry height="27" width="85" x="291" y="450" as="geometry" />
           </mxCell>
@@ -9576,7 +9576,7 @@
         </mxCell>
         <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;p style=&quot;text-align:left;margin-left:0;margin-right:0;margin-top:0px;margin-bottom:0px;text-indent:0;vertical-align:middle;direction:ltr;&quot;&gt;&lt;font style=&quot;font-size:11.29px;font-family:Calibri;color:#000000;direction:ltr;letter-spacing:0px;line-height:120%;opacity:1&quot;&gt;&lt;b&gt;PT.0053.2.160&lt;br/&gt;&lt;/b&gt;&lt;/font&gt;&lt;/p&gt;&lt;/div&gt;" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-488">
           <mxCell parent="1" style="verticalAlign=middle;align=left;overflow=block;blockOverflow=both;vsdxID=491;fillColor=none;gradientColor=none;shape=stencil(nZBLDoAgDERP0z3SIyjew0SURgSD+Lu9kMZoXLhwN9O+tukAlrNpJg1SzDH4QW/URgNYgZTkjA4UkwJUgGXng+6DX1zLfmoymdXo17xh5zmRJ6Q42BWCfc2oJfdAr+Yv+AP9Cb7OJ3H/2JG1HNGz/84klThPVCc=);strokeColor=none;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=none;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
-            <mxGeometry height="27" width="85" x="180" y="602" as="geometry" />
+            <mxGeometry height="27" width="85" x="182" y="602" as="geometry" />
           </mxCell>
         </UserObject>
         <UserObject label="" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-489">
@@ -9609,7 +9609,7 @@
         <mxCell id="GVyBm-kLLV_5mzZJ-fDn-496" parent="GVyBm-kLLV_5mzZJ-fDn-493" style="vsdxID=499;rotation=90;fillColor=#ff0000;gradientColor=none;shape=stencil(UzV2Ls5ILEhVNTIoLinKz04tz0wpyVA1dlE1MsrMy0gtyiwBslSNXVWNndPyi1LTi/JL81Ig/IJEkEoQKze/DGRCBUSfAUiHkUElhGdoAOG7QZTmZOYhKYVJEqXYFFUtHpV4DQUyEC5Py8zJgXgcWR7dp0AhSCgZuwIA);spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=#ffffff;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
           <mxGeometry height="17" width="17" x="5" y="4" as="geometry" />
         </mxCell>
-        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;p style=&quot;text-align:left;margin-left:0;margin-right:0;margin-top:0px;margin-bottom:0px;text-indent:0;vertical-align:middle;direction:ltr;&quot;&gt;&lt;font style=&quot;font-size:11.29px;font-family:Calibri;color:#000000;direction:ltr;letter-spacing:0px;line-height:120%;opacity:1&quot;&gt;&lt;b&gt;PT.0024.1.100&lt;br/&gt;&lt;/b&gt;&lt;/font&gt;&lt;/p&gt;&lt;/div&gt;" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-497">
+        <UserObject label="&lt;div style=&quot;font-size: 1px&quot;&gt;&lt;p style=&quot;text-align:left;margin-left:0;margin-right:0;margin-top:0px;margin-bottom:0px;text-indent:0;vertical-align:middle;direction:ltr;&quot;&gt;&lt;font style=&quot;font-size: 11.29px; font-family: Calibri; color: rgb(0, 0, 0); direction: ltr; letter-spacing: 0px; line-height: 120%; opacity: 1;&quot;&gt;&lt;b style=&quot;text-align: center;&quot;&gt;%NO_GARDU%.%JURUSAN%.%KVA%&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;/font&gt;&lt;/p&gt;&lt;/div&gt;" placeholders="1" NO_GARDU="PT0024" KVA="100" JURUSAN="1" dataKey="PT0024" dataSource="sheet" dataColumns="KVA JURUSAN" id="GVyBm-kLLV_5mzZJ-fDn-497">
           <mxCell parent="1" style="verticalAlign=middle;align=left;overflow=block;blockOverflow=both;vsdxID=500;fillColor=none;gradientColor=none;shape=stencil(nZBLDoAgDERP0z3SIyjew0SURgSD+Lu9kMZoXLhwN9O+tukAlrNpJg1SzDH4QW/URgNYgZTkjA4UkwJUgGXng+6DX1zLfmoymdXo17xh5zmRJ6Q42BWCfc2oJfdAr+Yv+AP9Cb7OJ3H/2JG1HNGz/84klThPVCc=);strokeColor=none;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=none;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
             <mxGeometry height="27" width="85" x="75" y="537" as="geometry" />
           </mxCell>
