@@ -7211,12 +7211,22 @@
     </mxGraphModel>
   </diagram>
   <diagram id="aMfS4mCWpk5VxUn_Tcp1" name="MEDEWI">
-    <mxGraphModel dx="1013" dy="417" grid="1" gridSize="10" guides="1" tooltips="0" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="844" dy="348" grid="1" gridSize="10" guides="1" tooltips="0" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
       <root>
         <UserObject label="" dataSources="[{&quot;id&quot;:&quot;sheet&quot;,&quot;type&quot;:&quot;csv&quot;,&quot;url&quot;:&quot;https://docs.google.com/spreadsheets/d/1z0xjLLmvojlqIn3VFZ_JB9XhwPrpisVPjRceLQqgRto/edit?gid=1753476862#gid=1753476862&quot;,&quot;key&quot;:&quot;NO_GARDU&quot;,&quot;columns&quot;:[&quot;KVA&quot;,&quot;JURUSAN&quot;],&quot;missing&quot;:&quot;keep&quot;}]" id="0">
           <mxCell />
         </UserObject>
         <mxCell id="1" parent="0" />
+        <UserObject label="" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-705">
+          <mxCell edge="1" parent="1" style="vsdxID=644;edgeStyle=none;startArrow=none;endArrow=none;startSize=5;endSize=5;strokeWidth=2;strokeColor=#2f01fa;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;verticalAlign=middle;html=1;labelBackgroundColor=#ffffff;rounded=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="-1" as="offset" />
+              <Array as="points" />
+              <mxPoint x="259" y="397" as="sourcePoint" />
+              <mxPoint x="312" y="397" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
         <UserObject label="" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-695">
           <mxCell edge="1" parent="1" style="vsdxID=486;edgeStyle=none;startArrow=none;endArrow=none;startSize=5;endSize=5;strokeWidth=2;strokeColor=#2f01fa;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;verticalAlign=middle;html=1;labelBackgroundColor=#ffffff;rounded=0;">
             <mxGeometry relative="1" as="geometry">
@@ -10658,16 +10668,6 @@
               <Array as="points" />
               <mxPoint x="162" y="270" as="sourcePoint" />
               <mxPoint x="162" y="200" as="targetPoint" />
-            </mxGeometry>
-          </mxCell>
-        </UserObject>
-        <UserObject label="" tags="Background" id="GVyBm-kLLV_5mzZJ-fDn-705">
-          <mxCell edge="1" parent="1" style="vsdxID=644;edgeStyle=none;startArrow=none;endArrow=none;startSize=5;endSize=5;strokeWidth=2;strokeColor=#2f01fa;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;verticalAlign=middle;html=1;labelBackgroundColor=#ffffff;rounded=0;">
-            <mxGeometry relative="1" as="geometry">
-              <mxPoint x="-1" as="offset" />
-              <Array as="points" />
-              <mxPoint x="259" y="397" as="sourcePoint" />
-              <mxPoint x="312" y="397" as="targetPoint" />
             </mxGeometry>
           </mxCell>
         </UserObject>
