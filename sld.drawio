@@ -3553,7 +3553,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="e9s1AzOUOID5XfssGaI2" name="MANGGIS SARI">
-    <mxGraphModel dx="645" dy="348" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1334" dy="719" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
       <root>
         <UserObject label="" dataSources="[{&quot;id&quot;:&quot;sheet&quot;,&quot;type&quot;:&quot;csv&quot;,&quot;url&quot;:&quot;https://docs.google.com/spreadsheets/d/1z0xjLLmvojlqIn3VFZ_JB9XhwPrpisVPjRceLQqgRto/edit?gid=1753476862#gid=1753476862&quot;,&quot;key&quot;:&quot;NO_GARDU&quot;,&quot;columns&quot;:[&quot;KVA&quot;,&quot;JURUSAN&quot;],&quot;missing&quot;:&quot;keep&quot;}]" id="0">
           <mxCell />
@@ -5563,14 +5563,14 @@
           <mxCell edge="1" parent="1" style="vsdxID=401;edgeStyle=none;dashed=1;dashPattern=4.00 2.00;startArrow=none;endArrow=none;startSize=5;endSize=5;strokeWidth=2;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;verticalAlign=middle;html=1;labelBackgroundColor=#ffffff;rounded=0;">
             <mxGeometry relative="1" as="geometry">
               <Array as="points" />
-              <mxPoint x="750" y="406" as="sourcePoint" />
-              <mxPoint x="750" y="366" as="targetPoint" />
+              <mxPoint x="747" y="407" as="sourcePoint" />
+              <mxPoint x="747" y="367" as="targetPoint" />
             </mxGeometry>
           </mxCell>
         </UserObject>
         <UserObject label="" tags="Background" id="h-p5-isvl3bmUGXKlPLX-402">
           <mxCell parent="1" style="vsdxID=402;rotation=90;fillColor=none;gradientColor=none;spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=none;rounded=0;strokeColor=none;html=1;whiteSpace=wrap;" vertex="1">
-            <mxGeometry height="23" width="12" x="751" y="395" as="geometry" />
+            <mxGeometry height="23" width="12" x="748" y="396" as="geometry" />
           </mxCell>
         </UserObject>
         <mxCell id="h-p5-isvl3bmUGXKlPLX-403" parent="h-p5-isvl3bmUGXKlPLX-402" style="vsdxID=403;rotation=90;fillColor=#ff0000;gradientColor=none;shape=stencil(vVHLDsIgEPwajiQI6RfU+h8bu22JCGRB2/69kG1iazx58DazM/vIjjBtmiCi0CplCjecbZ8nYc5Ca+snJJsLEqYTph0C4Ujh4XvmEaqzont41gkL96naodXKrGF6YSfQtUi0OXXDVlqPfJNP6usotUhYbJIUMmQb/GGrAxpRljVycDBuc1hKM2LclX8/7H9nFfB+82Cd45T2+mcspcSRmu4F);spacingTop=4;spacingBottom=4;spacingLeft=4;spacingRight=4;points=[];labelBackgroundColor=none;rounded=0;html=1;whiteSpace=wrap;" vertex="1">
