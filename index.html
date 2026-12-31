@@ -18,6 +18,10 @@
     #area, #area * { touch-action: none !important; user-select: none; -webkit-user-select: none; }
     .halaman { position: absolute; inset: 0; overflow: hidden; background: #fff;
                opacity: 0; pointer-events: none; transform-origin: left center; cursor: grab; }
+    header, nav { touch-action: pan-x pan-y; }
+    .halaman { background: #d9d9d9 !important; }
+    .kertas { position: absolute; background: #fff; box-shadow: 0 0 0 1px #777, 0 2px 10px #0004; }
+    .isi > :not(.kertas) { position: relative; }
     .halaman.aktif { opacity: 1; pointer-events: auto; }
     .isi { position: absolute; top: 0; left: 0; width: 100%; transform-origin: 0 0; }
     /* semua sentuhan ditangani halaman, bukan viewer draw.io */
@@ -67,13 +71,38 @@
       h.isi.style.transform = `translate(${h.x}px, ${h.y}px) scale(${h.s})`;
     }
 
+    // letakkan lembar putih sesuai batas page di draw.io
+    function ukurKertas(h) {
+      if (!h.graph) return null;
+      const view = h.graph.view, skala = view.scale, tr = view.translate;
+      const b = h.graph.getGraphBounds();
+      const svg = view.getDrawPane().ownerSVGElement.getBoundingClientRect();
+      const isi = h.isi.getBoundingClientRect();
+      const ox = (svg.left - isi.left) / h.s, oy = (svg.top - isi.top) / h.s;
+
+      // jika isi melewati satu page, kertas diperluas per kelipatan page
+      const rentang = (awal, panjang, ukuran) => {
+        if (!ukuran) return [awal - 20, panjang + 40];
+        const a = Math.floor((awal + 1) / ukuran) * ukuran;
+        const z = Math.ceil((awal + panjang - 1) / ukuran) * ukuran;
+        return [a, Math.max(z - a, ukuran)];
+      };
+      const [x, w] = rentang(b.x / skala - tr.x, b.width / skala, h.lebarPage);
+      const [y, t] = rentang(b.y / skala - tr.y, b.height / skala, h.tinggiPage);
+
+      const k = { x: ox + (x + tr.x) * skala, y: oy + (y + tr.y) * skala, w: w * skala, t: t * skala };
+      Object.assign(h.kertas.style, { left: k.x + 'px', top: k.y + 'px', width: k.w + 'px', height: k.t + 'px' });
+      return k;
+    }
+
     function paskan(h) {
-      const w = h.kotak.offsetWidth, t = h.kotak.offsetHeight;
-      if (!w || !t) return;
-      h.fit = Math.min(1, h.el.clientWidth / w, h.el.clientHeight / t);
+      const k = ukurKertas(h);
+      if (!k || !k.w || !k.t) return;
+      const lebar = h.el.clientWidth, tinggi = h.el.clientHeight;
+      h.fit = Math.min((lebar - 16) / k.w, (tinggi - 16) / k.t);
       h.s = h.fit;
-      h.x = (h.el.clientWidth - w * h.s) / 2;
-      h.y = (h.el.clientHeight - t * h.s) / 2;
+      h.x = (lebar - k.w * h.s) / 2 - k.x * h.s;
+      h.y = (tinggi - k.t * h.s) / 2 - k.y * h.s;
       terapkan(h);
     }
 
@@ -262,11 +291,16 @@
           nav: false,
           lightbox: false
         }));
-        isi.append(kotak);
+        const kertas = document.createElement('div');
+        kertas.className = 'kertas';
+        isi.append(kertas, kotak);
+        const model = page.querySelector('mxGraphModel');
         el.append(isi);
         $('area').append(el);
 
-        const h = { el, isi, kotak, nama: page.getAttribute('name') || 'Page ' + (i + 1),
+        const h = { el, isi, kotak, kertas,
+                    lebarPage: model && Number(model.getAttribute('pageWidth')),
+                    tinggiPage: model && Number(model.getAttribute('pageHeight')), nama: page.getAttribute('name') || 'Page ' + (i + 1),
                     graph: null, x: 0, y: 0, s: 1, fit: 1 };
         halaman[i] = h;
         pasangGestur(h);
@@ -277,6 +311,9 @@
       });
       judulPage();
     }
+
+    // cegah browser ikut zoom (iPhone)
+    document.addEventListener('gesturestart', e => e.preventDefault());
 
     $('cari').onclick = cari;
     $('lanjut').onclick = () => {
