@@ -55,14 +55,11 @@
   <dialog id="peringatan">
     <p class="merah">PERHATIAN!!</p>
     <p>Untuk mencari Nomor Gardu gunakan format dua huruf dan empat angka</p>
-    <p class="merah">CONTOH :</p>
-    <p class="merah">PT0001</p>
-    <p class="merah">MD0025</p>
-    <p class="merah">NA0315</p>
-    <p>klik tombol Reset untuk mengulangi pencarian</p>
+    <p class="merah">CONTOH NA0001</p>
+    <p>Reset untuk mengulangi pencarian</p>
     <hr>
-    <p>Format Gardu hasil pencarian adalah sebagai berikut</p>
-    <p><strong>Nama Gardu . Jumlah Jurusan . Kapasitas Daya</strong></p>
+    <p>Format Gardu hasil pencarian</p>
+    <p><strong>Nama Gardu . jumlah jurusan . kapasitas daya</strong></p>
     <form method="dialog"><button>OK</button></form>
   </dialog>
 
@@ -164,6 +161,38 @@
       terapkan(h);
     }
 
+    // ---------- daftar isi ----------
+    const rapikan = teks => teks.toLowerCase().replace(/^\s*\d+[.)]\s*/, '').replace(/\s+/g, ' ').trim();
+
+    // cari page tujuan dari teks yang di-tap (p = posisi tap di layar)
+    function tujuanTap(h, p) {
+      if (!h.graph) return -1;
+      const svg = h.graph.view.getDrawPane().ownerSVGElement.getBoundingClientRect();
+      const isi = h.isi.getBoundingClientRect();
+      const x = (p.x - h.x) / h.s - (svg.left - isi.left) / h.s;
+      const y = (p.y - h.y) / h.s - (svg.top - isi.top) / h.s;
+      let tujuan = -1, terkecil = Infinity;
+
+      for (const cell of Object.values(h.graph.model.cells)) {
+        const state = h.graph.view.getState(cell);
+        if (!state) continue;
+        const kena = [state, state.text && state.text.boundingBox].some(k =>
+          k && x >= k.x && x <= k.x + k.width && y >= k.y && y <= k.y + k.height);
+        const luas = state.width * state.height;
+        if (!kena || luas >= terkecil) continue;
+
+        // 1) link page dari draw.io, 2) teks yang sama dengan nama page
+        const link = h.graph.getLinkForCell(cell) || '';
+        const teks = new DOMParser().parseFromString(
+          String(h.graph.convertValueToString(cell) || ''), 'text/html').body.textContent;
+        const n = halaman.findIndex(q => link.startsWith('data:page/id,')
+          ? link === 'data:page/id,' + q.id
+          : rapikan(teks) === rapikan(q.nama));
+        if (n >= 0) { tujuan = n; terkecil = luas; }
+      }
+      return tujuan;
+    }
+
     function pasangGestur(h) {
       const jari = new Map();
       let awal = null, pernahDuaJari = false;
@@ -208,6 +237,11 @@
         if (jari.size || pernahDuaJari || e.type === 'pointercancel') return;
         // usap satu jari untuk balik page, hanya saat tidak sedang diperbesar
         const p = titik(e), dx = p.x - awal.x, dy = p.y - awal.y;
+        if (Math.hypot(dx, dy) < 10) {
+          const n = tujuanTap(h, p);
+          if (n >= 0 && n !== aktif) { stopZoom(); keHalaman(n); }
+          return;
+        }
         if (h.s <= h.fit * 1.05 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
           const tujuan = aktif + (dx < 0 ? 1 : -1);
           if (halaman[tujuan]) keHalaman(tujuan);
@@ -349,7 +383,7 @@
         el.append(isi);
         $('area').append(el);
 
-        const h = { el, isi, kotak, kertas,
+        const h = { el, isi, kotak, kertas, id: page.getAttribute('id'),
                     lebarPage: model && Number(model.getAttribute('pageWidth')),
                     tinggiPage: model && Number(model.getAttribute('pageHeight')), nama: page.getAttribute('name') || 'Page ' + (i + 1),
                     graph: null, x: 0, y: 0, s: 1, fit: 1 };
