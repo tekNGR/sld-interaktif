@@ -47,22 +47,21 @@
     <div id="diagram">Memuat diagram...</div>
   </div>
   <nav>
+    <button id="awalPage" aria-label="Page pertama">&#9198;&#xFE0E;</button>
     <button id="mundur" aria-label="Page sebelumnya">&#9664;</button>
     <span id="judul"></span>
     <button id="maju" aria-label="Page berikutnya">&#9654;</button>
+    <button id="akhirPage" aria-label="Page terakhir">&#9197;&#xFE0E;</button>
   </nav>
 
   <dialog id="peringatan">
-    <p class="merah">PERHATIAN!!!</p>
+    <p class="merah">PERHATIAN!!</p>
     <p>Untuk mencari Nomor Gardu gunakan format dua huruf dan empat angka</p>
-    <p class="merah">CONTOH :</p>
-    <p class="merah">PT0001</p>
-    <p class="merah">MD0025</p>
-    <p class="merah">NA0235</p>
-    <p>klik tombol Reset untuk mengulangi pencarian</p>
+    <p class="merah">CONTOH NA0001</p>
+    <p>Reset untuk mengulangi pencarian</p>
     <hr>
-    <p>Untuk format Gardu hasil pencarian</p>
-    <p><strong>Nama Gardu . Jumlah Jurusan . Kapasitas Daya</strong></p>
+    <p>Format Gardu hasil pencarian</p>
+    <p><strong>Nama Gardu . jumlah jurusan . kapasitas daya</strong></p>
     <form method="dialog"><button>OK</button></form>
   </dialog>
 
@@ -265,8 +264,8 @@
     // ---------- balik halaman seperti buku ----------
     function judulPage() {
       $('judul').textContent = halaman[aktif].nama + ' (' + (aktif + 1) + '/' + halaman.length + ')';
-      $('mundur').disabled = aktif === 0;
-      $('maju').disabled = aktif === halaman.length - 1;
+      $('mundur').disabled = $('awalPage').disabled = aktif === 0;
+      $('maju').disabled = $('akhirPage').disabled = aktif === halaman.length - 1;
     }
 
     async function keHalaman(tujuan) {
@@ -422,6 +421,8 @@
     };
     $('mundur').onclick = () => keHalaman(aktif - 1);
     $('maju').onclick = () => keHalaman(aktif + 1);
+    $('awalPage').onclick = () => keHalaman(0);
+    $('akhirPage').onclick = () => keHalaman(halaman.length - 1);
 
     // paskan ulang hanya jika lebar berubah (HP diputar), bukan saat keyboard muncul
     let lebarLayar = innerWidth;
