@@ -17,8 +17,8 @@
             overflow: hidden; perspective: 1800px; }
     #area, #area * { touch-action: none !important; user-select: none; -webkit-user-select: none; }
     .halaman { position: absolute; inset: 0; overflow: hidden; background: #fff;
-               visibility: hidden; transform-origin: left center; cursor: grab; }
-    .halaman.aktif { visibility: visible; }
+               opacity: 0; pointer-events: none; transform-origin: left center; cursor: grab; }
+    .halaman.aktif { opacity: 1; pointer-events: auto; }
     .isi { position: absolute; top: 0; left: 0; width: 100%; transform-origin: 0 0; }
     /* semua sentuhan ditangani halaman, bukan viewer draw.io */
     .isi, .isi * { pointer-events: none !important; }
