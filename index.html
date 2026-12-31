@@ -106,6 +106,30 @@
       terapkan(h);
     }
 
+    const DURASI_ZOOM = 1500; // milidetik, perbesar angkanya agar lebih pelan
+    let idAnimasi = 0, nomorCari = 0;
+
+    function stopZoom() { cancelAnimationFrame(idAnimasi); }
+
+    // zoom halus sampai titik (cx, cy) pada diagram berada di tengah layar
+    function zoomPelan(h, cx, cy, tujuan) {
+      stopZoom();
+      const s0 = h.s, px = h.x + cx * s0, py = h.y + cy * s0;
+      const mx = h.el.clientWidth / 2, my = h.el.clientHeight / 2;
+      let mulaiAnim;
+      const langkah = waktu => {
+        mulaiAnim = mulaiAnim || waktu;
+        const n = Math.min(1, (waktu - mulaiAnim) / DURASI_ZOOM);
+        const e = n < 0.5 ? 2 * n * n : 1 - 2 * (1 - n) * (1 - n);
+        h.s = s0 * Math.pow(tujuan / s0, e);
+        h.x = px + (mx - px) * e - cx * h.s;
+        h.y = py + (my - py) * e - cy * h.s;
+        terapkan(h);
+        if (n < 1) idAnimasi = requestAnimationFrame(langkah);
+      };
+      idAnimasi = requestAnimationFrame(langkah);
+    }
+
     // perbesar dengan titik (px, py) tetap di tempatnya
     function zoom(h, faktor, px, py) {
       const s = Math.min(30, Math.max(h.fit * 0.5, h.s * faktor));
@@ -125,6 +149,7 @@
 
       h.el.addEventListener('pointerdown', e => {
         if (sedangBalik) return;
+        stopZoom();
         h.el.setPointerCapture(e.pointerId);
         jari.set(e.pointerId, titik(e));
         if (jari.size === 1) { awal = titik(e); pernahDuaJari = false; }
@@ -169,6 +194,7 @@
 
       h.el.addEventListener('wheel', e => {
         e.preventDefault();
+        stopZoom();
         const p = titik(e);
         zoom(h, Math.exp(-e.deltaY * 0.002), p.x, p.y);
       }, { passive: false });
@@ -248,7 +274,10 @@
       $('kata').blur(); // tutup keyboard HP
       if (sorot) sorot.hide();
       clearTimeout(timerCari);
+      stopZoom();
+      const urutan = ++nomorCari;
       await keHalaman(nomor);
+      if (urutan !== nomorCari) return; // dibatalkan oleh Reset
 
       // tunggu keyboard tertutup, lalu zoom ke teksnya
       timerCari = setTimeout(() => {
@@ -264,12 +293,9 @@
         const cy = (svg.top - isi.top) / h.s + k.y + k.height / 2;
         const lebar = h.el.clientWidth, tinggi = h.el.clientHeight;
 
-        h.s = Math.max(h.fit, Math.min(30,
+        zoomPelan(h, cx, cy, Math.max(h.fit, Math.min(30,
           lebar * 0.5 / Math.max(k.width, 1),
-          tinggi * 0.2 / Math.max(k.height, 1)));
-        h.x = lebar / 2 - cx * h.s;
-        h.y = tinggi / 2 - cy * h.s;
-        terapkan(h);
+          tinggi * 0.2 / Math.max(k.height, 1))));
       }, 350);
     }
 
@@ -324,7 +350,14 @@
       tampilkanHasil();
     };
     $('kata').addEventListener('keydown', e => { if (e.key === 'Enter') cari(); });
-    $('reset').onclick = () => { if (halaman[aktif]) paskan(halaman[aktif]); };
+    $('reset').onclick = () => {
+      nomorCari++;
+      clearTimeout(timerCari);
+      stopZoom();
+      if (sorot) sorot.hide(); // hilangkan blok pada teks
+      $('status').textContent = '';
+      if (halaman[aktif]) paskan(halaman[aktif]);
+    };
     $('mundur').onclick = () => keHalaman(aktif - 1);
     $('maju').onclick = () => keHalaman(aktif + 1);
 
