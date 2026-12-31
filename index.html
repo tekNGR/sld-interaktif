@@ -7,22 +7,27 @@
   <style>
     body { margin: 0; font-family: Arial, sans-serif; background: #fff; color: #222;
            height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
-    header { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; }
+    header, nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; }
     h1 { font-size: 18px; margin: 0; width: 100%; }
     input { flex: 1; min-width: 120px; padding: 8px; font-size: 16px; }
     button { padding: 8px 12px; font-size: 14px; }
-    #area { flex: 1; margin: 0 8px 8px; border: 1px solid #ddd; overflow: hidden; touch-action: none; }
-    .judul { font-size: 16px; margin: 0; padding: 12px 8px 6px; border-top: 2px solid #999; }
-    #info { display: none !important; }
-    #info { display: none; position: fixed; right: 16px; bottom: 16px; z-index: 1000;
-            background: #fff; border: 1px solid #999; border-radius: 8px;
-            padding: 12px 16px; max-width: 280px; box-shadow: 0 4px 12px #0003; }
+    nav { justify-content: space-between; flex-wrap: nowrap; }
+    #judul { text-align: center; flex: 1; font-weight: bold; }
+    #area { flex: 1; position: relative; margin: 0 8px; border: 1px solid #ddd;
+            overflow: hidden; perspective: 1800px; }
+    #area, #area * { touch-action: none !important; user-select: none; -webkit-user-select: none; }
+    .halaman { position: absolute; inset: 0; overflow: hidden; background: #fff;
+               visibility: hidden; transform-origin: left center; cursor: grab; }
+    .halaman.aktif { visibility: visible; }
+    .isi { position: absolute; top: 0; left: 0; width: 100%; transform-origin: 0 0; }
+    /* semua sentuhan ditangani halaman, bukan viewer draw.io */
+    .isi, .isi * { pointer-events: none !important; }
   </style>
 </head>
 <body>
   <header>
     <h1>Single Line Diagram</h1>
-    <input id="kata" type="search" placeholder="Cari teks / angka">
+    <input id="kata" type="search" placeholder="Cari di semua page">
     <button id="cari">Cari</button>
     <button id="lanjut">Berikutnya</button>
     <button id="reset">Reset</button>
@@ -31,21 +36,25 @@
   <div id="area">
     <div id="diagram">Memuat diagram...</div>
   </div>
-  <div id="info"></div>
+  <nav>
+    <button id="mundur" aria-label="Page sebelumnya">&#9664;</button>
+    <span id="judul"></span>
+    <button id="maju" aria-label="Page berikutnya">&#9654;</button>
+  </nav>
 
   <script>
     window.addEventListener('error', e => {
       const pesan = e.message ? e.message + ' (baris ' + e.lineno + ')' : 'Gagal memuat ' + e.target.src;
-      document.getElementById('diagram').textContent = 'ERROR: ' + pesan;
+      document.getElementById('area').textContent = 'ERROR: ' + pesan;
     }, true);
   </script>
   <script src="https://viewer.diagrams.net/js/viewer-static.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@panzoom/panzoom@4.6.0/dist/panzoom.min.js"></script>
   <script>
     const FILE = 'sld.drawio';
     const $ = id => document.getElementById(id);
-    const daftarGraph = [];
-    let isiAwal = '', panzoom, hasil = [], posisi = 0, sorot = null, kataTerakhir = '';
+    const halaman = [];
+    let isiAwal = '', aktif = 0, sedangBalik = false;
+    let hasil = [], posisi = 0, sorot = null, kataTerakhir = '', timerCari;
 
     async function ambilFile() {
       const res = await fetch(FILE, { cache: 'no-store' });
@@ -53,25 +62,126 @@
       return res.text();
     }
 
-    function tampilkanInfo(cell) {
-      return;
-      const panel = $('info');
-      while (cell && !(cell.value && cell.value.attributes)) cell = cell.parent;
-      panel.replaceChildren();
-      if (cell) {
-        for (const attr of cell.value.attributes) {
-          if (['id', 'label', 'placeholders'].includes(attr.name)) continue;
-          const baris = document.createElement('div');
-          baris.textContent = attr.name + ': ' + attr.value;
-          panel.appendChild(baris);
-        }
-      }
-      panel.style.display = panel.children.length ? 'block' : 'none';
+    // ---------- zoom dan geser per page ----------
+    function terapkan(h) {
+      h.isi.style.transform = `translate(${h.x}px, ${h.y}px) scale(${h.s})`;
     }
 
-    // gabungan label dan data komponen, tanpa tag HTML
+    function paskan(h) {
+      const w = h.kotak.offsetWidth, t = h.kotak.offsetHeight;
+      if (!w || !t) return;
+      h.fit = Math.min(1, h.el.clientWidth / w, h.el.clientHeight / t);
+      h.s = h.fit;
+      h.x = (h.el.clientWidth - w * h.s) / 2;
+      h.y = (h.el.clientHeight - t * h.s) / 2;
+      terapkan(h);
+    }
+
+    // perbesar dengan titik (px, py) tetap di tempatnya
+    function zoom(h, faktor, px, py) {
+      const s = Math.min(30, Math.max(h.fit * 0.5, h.s * faktor));
+      h.x = px - (px - h.x) * s / h.s;
+      h.y = py - (py - h.y) * s / h.s;
+      h.s = s;
+      terapkan(h);
+    }
+
+    function pasangGestur(h) {
+      const jari = new Map();
+      let awal = null, pernahDuaJari = false;
+      const titik = e => {
+        const r = $('area').getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      };
+
+      h.el.addEventListener('pointerdown', e => {
+        if (sedangBalik) return;
+        h.el.setPointerCapture(e.pointerId);
+        jari.set(e.pointerId, titik(e));
+        if (jari.size === 1) { awal = titik(e); pernahDuaJari = false; }
+        else pernahDuaJari = true;
+      });
+
+      h.el.addEventListener('pointermove', e => {
+        if (!jari.has(e.pointerId)) return;
+        const lama = [...jari.values()];
+        const sebelum = jari.get(e.pointerId);
+        const kini = titik(e);
+        jari.set(e.pointerId, kini);
+
+        if (jari.size === 1) {
+          h.x += kini.x - sebelum.x;
+          h.y += kini.y - sebelum.y;
+          terapkan(h);
+        } else if (jari.size === 2) {
+          const baru = [...jari.values()];
+          const tengah = p => ({ x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 });
+          const jarak = p => Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1;
+          const a = tengah(lama), b = tengah(baru);
+          h.x += b.x - a.x;
+          h.y += b.y - a.y;
+          zoom(h, jarak(baru) / jarak(lama), b.x, b.y);
+        }
+      });
+
+      const lepas = e => {
+        if (!jari.delete(e.pointerId)) return;
+        if (jari.size || pernahDuaJari || e.type === 'pointercancel') return;
+        // usap satu jari untuk balik page, hanya saat tidak sedang diperbesar
+        const p = titik(e), dx = p.x - awal.x, dy = p.y - awal.y;
+        if (h.s <= h.fit * 1.05 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          const tujuan = aktif + (dx < 0 ? 1 : -1);
+          if (halaman[tujuan]) keHalaman(tujuan);
+          else paskan(h);
+        }
+      };
+      h.el.addEventListener('pointerup', lepas);
+      h.el.addEventListener('pointercancel', lepas);
+
+      h.el.addEventListener('wheel', e => {
+        e.preventDefault();
+        const p = titik(e);
+        zoom(h, Math.exp(-e.deltaY * 0.002), p.x, p.y);
+      }, { passive: false });
+    }
+
+    // ---------- balik halaman seperti buku ----------
+    function judulPage() {
+      $('judul').textContent = halaman[aktif].nama + ' (' + (aktif + 1) + '/' + halaman.length + ')';
+      $('mundur').disabled = aktif === 0;
+      $('maju').disabled = aktif === halaman.length - 1;
+    }
+
+    async function keHalaman(tujuan) {
+      if (sedangBalik || tujuan === aktif || !halaman[tujuan]) return;
+      sedangBalik = true;
+      const maju = tujuan > aktif;
+      const lama = halaman[aktif], baru = halaman[tujuan];
+      paskan(baru);
+      baru.el.classList.add('aktif');
+
+      // maju: page lama terbuka ke kiri. mundur: page baru menutup dari kiri.
+      const lembar = maju ? lama.el : baru.el;
+      lembar.style.zIndex = 2;
+      (maju ? baru.el : lama.el).style.zIndex = 1;
+
+      const tertutup = { transform: 'rotateY(0deg)', filter: 'brightness(1)', boxShadow: '0 0 0 #0000' };
+      const terbuka = { transform: 'rotateY(-95deg)', filter: 'brightness(.7)', boxShadow: '12px 0 30px #0006' };
+      const animasi = lembar.animate(maju ? [tertutup, terbuka] : [terbuka, tertutup],
+        { duration: 600, easing: 'ease-in-out', fill: 'forwards' });
+      await animasi.finished;
+
+      lama.el.classList.remove('aktif');
+      animasi.cancel();
+      lembar.style.zIndex = '';
+      aktif = tujuan;
+      sedangBalik = false;
+      judulPage();
+    }
+
+    // ---------- pencarian di semua page ----------
     function teksCell(graph, cell) {
-      let teks = graph.convertValueToString(cell) || '';
+      let teks = String(graph.convertValueToString(cell) || '');
       if (cell.value && cell.value.attributes) {
         for (const attr of cell.value.attributes) {
           if (attr.name !== 'id') teks += ' ' + attr.value;
@@ -89,65 +199,61 @@
       if (sorot) sorot.hide();
       if (!kata) { $('status').textContent = ''; return; }
 
-      daftarGraph.forEach(graph => {
-        for (const cell of Object.values(graph.model.cells)) {
-          if (graph.view.getState(cell) && teksCell(graph, cell).includes(kata)) {
-            hasil.push({ graph, cell });
+      halaman.forEach((h, nomor) => {
+        if (!h.graph) return;
+        for (const cell of Object.values(h.graph.model.cells)) {
+          if (h.graph.view.getState(cell) && teksCell(h.graph, cell).includes(kata)) {
+            hasil.push({ nomor, cell });
           }
         }
       });
       tampilkanHasil();
     }
 
-    function tampilkanHasil() {
+    async function tampilkanHasil() {
       if (!hasil.length) { $('status').textContent = 'Tidak ditemukan'; return; }
-      $('status').textContent = (posisi + 1) + ' / ' + hasil.length;
+      if (sedangBalik) return;
+      const { nomor, cell } = hasil[posisi];
+      const h = halaman[nomor];
+      $('status').textContent = (posisi + 1) + ' / ' + hasil.length + ' (page ' + (nomor + 1) + ')';
       $('kata').blur(); // tutup keyboard HP
-
-      const { graph, cell } = hasil[posisi];
-      const state = graph.view.getState(cell);
       if (sorot) sorot.hide();
-      sorot = new mxCellHighlight(graph, '#ff6600', 3);
-      sorot.highlight(state);
-      tampilkanInfo(cell);
+      clearTimeout(timerCari);
+      await keHalaman(nomor);
 
       // tunggu keyboard tertutup, lalu zoom ke teksnya
-      setTimeout(() => {
+      timerCari = setTimeout(() => {
+        const state = h.graph.view.getState(cell);
+        sorot = new mxCellHighlight(h.graph, '#ff6600', 3);
+        sorot.highlight(state);
+
         const t = state.text && state.text.boundingBox;
-        const kotak = t && t.width > 0 ? t : state; // jika tanpa label, pakai simbolnya
-        const area = $('area').getBoundingClientRect();
-        const skala = Math.max(1, Math.min(30,
-          area.width * 0.5 / Math.max(kotak.width, 1),
-          area.height * 0.2 / Math.max(kotak.height, 1)
-        ));
+        const k = t && t.width > 0 ? t : state; // jika tanpa label, pakai simbolnya
+        const svg = h.graph.view.getDrawPane().ownerSVGElement.getBoundingClientRect();
+        const isi = h.isi.getBoundingClientRect();
+        const cx = (svg.left - isi.left) / h.s + k.x + k.width / 2;
+        const cy = (svg.top - isi.top) / h.s + k.y + k.height / 2;
+        const lebar = h.el.clientWidth, tinggi = h.el.clientHeight;
 
-        panzoom.setOptions({ maxScale: 30 });
-        panzoom.zoom(skala, { animate: false });
-
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          const svg = graph.view.getDrawPane().ownerSVGElement.getBoundingClientRect();
-          const s = panzoom.getScale();
-          const p = panzoom.getPan();
-          const x = svg.left + (kotak.x + kotak.width / 2) * s;
-          const y = svg.top + (kotak.y + kotak.height / 2) * s;
-          panzoom.pan(
-            p.x + (area.left + area.width / 2 - x) / s,
-            p.y + (area.top + area.height / 2 - y) / s,
-            { animate: false }
-          );
-        }));
+        h.s = Math.max(h.fit, Math.min(30,
+          lebar * 0.5 / Math.max(k.width, 1),
+          tinggi * 0.2 / Math.max(k.height, 1)));
+        h.x = lebar / 2 - cx * h.s;
+        h.y = tinggi / 2 - cy * h.s;
+        terapkan(h);
       }, 350);
     }
 
+    // ---------- muat diagram ----------
     function buatHalaman(xml) {
-      const wadah = $('diagram');
       const pages = new DOMParser().parseFromString(xml, 'text/xml').querySelectorAll('diagram');
-      wadah.textContent = '';
+      $('area').textContent = '';
 
       pages.forEach((page, i) => {
-        const judul = document.createElement('h2');
-        judul.className = 'judul';
-        judul.textContent = page.getAttribute('name') || 'Page ' + (i + 1);
+        const el = document.createElement('div');
+        el.className = 'halaman' + (i === 0 ? ' aktif' : '');
+        const isi = document.createElement('div');
+        isi.className = 'isi';
         const kotak = document.createElement('div');
         kotak.setAttribute('data-mxgraph', JSON.stringify({
           xml: '<mxfile>' + new XMLSerializer().serializeToString(page) + '</mxfile>',
@@ -156,38 +262,49 @@
           nav: false,
           lightbox: false
         }));
-        wadah.append(judul, kotak);
+        isi.append(kotak);
+        el.append(isi);
+        $('area').append(el);
+
+        const h = { el, isi, kotak, nama: page.getAttribute('name') || 'Page ' + (i + 1),
+                    graph: null, x: 0, y: 0, s: 1, fit: 1 };
+        halaman[i] = h;
+        pasangGestur(h);
         GraphViewer.createViewerForElement(kotak, viewer => {
-          daftarGraph[i] = viewer.graph;
-          viewer.graph.addListener(mxEvent.CLICK, (sender, evt) => {
-            tampilkanInfo(evt.getProperty('cell'));
-          });
+          h.graph = viewer.graph;
+          setTimeout(() => paskan(h), 100);
         });
       });
-    }
-
-    function aktifkanZoom() {
-      panzoom = Panzoom($('diagram'), { canvas: true, minScale: 0.1, maxScale: 30 });
-      $('area').addEventListener('wheel', panzoom.zoomWithWheel);
-      $('reset').onclick = () => panzoom.reset();
+      judulPage();
     }
 
     $('cari').onclick = cari;
     $('lanjut').onclick = () => {
+      if (sedangBalik) return;
       if ($('kata').value.trim().toLowerCase() !== kataTerakhir) return cari();
       if (!hasil.length) return;
       posisi = (posisi + 1) % hasil.length;
       tampilkanHasil();
     };
     $('kata').addEventListener('keydown', e => { if (e.key === 'Enter') cari(); });
+    $('reset').onclick = () => { if (halaman[aktif]) paskan(halaman[aktif]); };
+    $('mundur').onclick = () => keHalaman(aktif - 1);
+    $('maju').onclick = () => keHalaman(aktif + 1);
+
+    // paskan ulang hanya jika lebar berubah (HP diputar), bukan saat keyboard muncul
+    let lebarLayar = innerWidth;
+    addEventListener('resize', () => {
+      if (innerWidth === lebarLayar) return;
+      lebarLayar = innerWidth;
+      setTimeout(() => halaman.forEach(paskan), 300);
+    });
 
     async function mulai() {
       try {
         isiAwal = await ambilFile();
         buatHalaman(isiAwal);
-        aktifkanZoom();
       } catch (e) {
-        $('diagram').textContent = 'ERROR: ' + e.message;
+        $('area').textContent = 'ERROR: ' + e.message;
       }
     }
 
