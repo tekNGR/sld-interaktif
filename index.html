@@ -26,6 +26,12 @@
     .isi { position: absolute; top: 0; left: 0; width: 100%; transform-origin: 0 0; }
     /* semua sentuhan ditangani halaman, bukan viewer draw.io */
     .isi, .isi * { pointer-events: none !important; }
+    #peringatan { width: min(320px, 85vw); border: 0; border-radius: 10px; padding: 20px;
+                  text-align: center; line-height: 1.5; box-shadow: 0 8px 30px #0006; }
+    #peringatan::backdrop { background: #0008; }
+    #peringatan .merah { color: #d00000; font-weight: bold; }
+    #peringatan hr { border: 0; border-top: 1px dashed #888; margin: 16px 0; }
+    #peringatan button { min-width: 100px; }
   </style>
 </head>
 <body>
@@ -45,6 +51,22 @@
     <span id="judul"></span>
     <button id="maju" aria-label="Page berikutnya">&#9654;</button>
   </nav>
+
+  <dialog id="peringatan">
+    <p class="merah">PERHATIAN!!</p>
+    <p>Untuk mencari Nomor Gardu gunakan format dua huruf dan empat angka</p>
+    <p class="merah">CONTOH NA0001</p>
+    <p>Reset untuk mengulangi pencarian</p>
+    <hr>
+    <p>Format Gardu hasil pencarian</p>
+    <p><strong>Nama Gardu . jumlah jurusan . kapasitas daya</strong></p>
+    <form method="dialog"><button>OK</button></form>
+  </dialog>
+
+  <script>
+    // pop up hanya muncul saat halaman dibuka atau di-refresh
+    document.getElementById('peringatan').showModal();
+  </script>
 
   <script>
     window.addEventListener('error', e => {
